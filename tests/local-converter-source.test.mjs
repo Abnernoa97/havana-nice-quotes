@@ -8,11 +8,12 @@ import {
 const src=(path)=>readFileSync(new URL('../src/'+path,import.meta.url),'utf8');
 test('Convertidor es la sexta pestaña, después de Fotos y antes de Papelera',()=>{
   const app=src('app/App.tsx');
+  const pages=src('app/nav-items.ts');
   const nav=src('app/native-navigation.ts');
   const chrome=src('app/WorkspaceChrome.tsx');
   const css=src('shared/styles/index.css');
-  assert.ok(app.indexOf("id: 'photos'")<app.indexOf("id: 'converter'"));
-  assert.ok(app.indexOf("id: 'converter'")<app.indexOf("id: 'trash'"));
+  assert.ok(pages.indexOf("id:'photos'")<pages.indexOf("id:'converter'"));
+  assert.ok(pages.indexOf("id:'converter'")<pages.indexOf("id:'trash'"));
   assert.match(app,/section === 'converter' && <Suspense/);
   assert.match(app,/lazy\(\(\) => import\('\.\.\/features\/converter\/ConverterScreen'\)\)/);
   assert.match(nav,/'converter'/);

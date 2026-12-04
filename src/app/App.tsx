@@ -24,28 +24,8 @@ import { useInstallPrompt } from '../features/pwa/useInstallPrompt';
 import InstallGuide from '../features/pwa/InstallGuide';
 import QuotesScreen from '../features/quotes/QuotesScreen';
 import {useShareAnalytics} from '../features/quotes/useShareAnalytics';
-import {
-  LayoutDashboard,
-  FileText,
-  Palette,
-  MessageCircle,
-  Images,
-  Film,
-  Plus,
-  X,
-  Copy,
-  Share2,
-  Trash2,
-} from 'lucide-react';
-const pages = [
-  { id: 'home', label: 'Inicio', icon: LayoutDashboard },
-  { id: 'quotes', label: 'Cotizaciones', icon: FileText },
-  { id: 'editor', label: 'Diseñador', icon: Palette },
-  { id: 'messages', label: 'Mensajes', icon: MessageCircle },
-  { id: 'photos', label: 'Fotos', icon: Images },
-  { id: 'converter', label: 'Convertidor', icon: Film },
-  { id: 'trash', label: 'Papelera', icon: Trash2 },
-];
+import { Plus, X, Copy, Share2 } from 'lucide-react';
+import { pages } from './nav-items';
 const ConverterScreen = lazy(() => import('../features/converter/ConverterScreen'));
 function App() {
   const auth = useDeviceAccess();
