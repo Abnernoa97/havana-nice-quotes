@@ -1598,9 +1598,11 @@ p {
   margin-bottom: 18px;
 }
 
-/* Five native sections: equal-width mobile tabs without changing the shell. */
+/* Six equally sized mobile sections, preserving the existing shell. */
 @media(max-width:950px) {
-  .mobile-bottom { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .mobile-bottom { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .mobile-bottom button { min-width: 0; padding: 3px 0; }
+  .mobile-bottom button span:last-child { display:block; width:100%; overflow:hidden; text-align:center; white-space:nowrap; font-size:clamp(8px,2.25vw,10px); letter-spacing:-0.025em; }
 }
 .hn-device-link-action {
   display: grid; place-items: center; border: 0; border-radius: 7px;

@@ -86,6 +86,8 @@ export function Topbar({ section, standalone, installApplication, setMobileMenu,
               ? 'Diseñador'
               : section === 'photos'
                 ? 'Fotos'
+                : section === 'converter'
+                  ? 'Convertidor'
                 : section === 'trash' ? 'Papelera'
                 : 'Mensajes'}
       </div>

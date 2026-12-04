@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useAppHistory } from './useAppHistory';
 import type { AppSection, EditorTab, ReadingView } from './native-navigation';
@@ -30,6 +30,7 @@ import {
   Palette,
   MessageCircle,
   Images,
+  Film,
   Plus,
   X,
   Copy,
@@ -42,8 +43,10 @@ const pages = [
   { id: 'editor', label: 'Diseñador', icon: Palette },
   { id: 'messages', label: 'Mensajes', icon: MessageCircle },
   { id: 'photos', label: 'Fotos', icon: Images },
+  { id: 'converter', label: 'Convertidor', icon: Film },
   { id: 'trash', label: 'Papelera', icon: Trash2 },
 ];
+const ConverterScreen = lazy(() => import('../features/converter/ConverterScreen'));
 function App() {
   const auth = useDeviceAccess();
   const enabled = auth.status === 'authorized';
@@ -450,6 +453,7 @@ function App() {
         {section === 'editor' && editor}
         {section === 'messages' && messagesView}
         {section === 'photos' && photoView}
+        {section === 'converter' && <Suspense fallback={<div className="page" role="status">Abriendo convertidor local…</div>}><ConverterScreen/></Suspense>}
         {section === 'trash' && trashView}
       </div>
       <div className="mobile-bottom">

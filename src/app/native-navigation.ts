@@ -1,5 +1,5 @@
 /** Browser and Android PWA Back navigation, independent of any visual components. */
-export type AppSection = 'home' | 'quotes' | 'editor' | 'messages' | 'photos' | 'trash';
+export type AppSection = 'home' | 'quotes' | 'editor' | 'messages' | 'photos' | 'converter' | 'trash';
 export type EditorTab = 'details' | 'styles' | 'design' | 'publish';
 export type ReadingView = 'flip' | 'scroll';
 export type AppView = {
@@ -21,7 +21,7 @@ export type BrowserHistoryPort = {
   replaceState(data: unknown, unused: string): void;
   back(): void;
 };
-const sections: AppSection[] = ['home', 'quotes', 'editor', 'messages', 'photos', 'trash'];
+const sections: AppSection[] = ['home', 'quotes', 'editor', 'messages', 'photos', 'converter', 'trash'];
 const tabs: EditorTab[] = ['styles', 'details', 'design', 'publish'];
 const modes: ReadingView[] = ['flip', 'scroll'];
 
