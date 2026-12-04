@@ -153,11 +153,12 @@ test('La selección puede borrar archivos reales y actualizar cotizaciones que u
 });
 
 
-test('Papelera visible desde el menú, sin sexta pestaña móvil', () => {
+test('Papelera visible desde el menú, excluida de las seis pestañas móviles', () => {
   const app = src('app/App.tsx');
+  const pages = src('app/nav-items.ts');
   const trash = src('features/trash/TrashScreen.tsx');
   const worker = readFileSync(new URL('../worker/index.ts', import.meta.url), 'utf8');
-  assert.match(app, /id: 'trash', label: 'Papelera'/);
+  assert.match(pages, /id:'trash',label:'Papelera'/);
   assert.match(app, /pages\.filter\(p => p\.id !== 'trash'\)/);
   assert.match(trash, /Restaurar/);
   assert.match(trash, /Eliminar/);
