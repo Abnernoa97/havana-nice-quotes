@@ -66,3 +66,25 @@
  .hn-converter-specs strong{font-size:11px}
  .hn-converter-fps{align-items:flex-start;flex-direction:column}
 }
+
+/* Fidelity-first automatic analysis and output destination choices. */
+.hn-converter-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.hn-converter-destinations button{display:flex;align-items:center;text-align:left;min-height:46px;border-radius:8px;padding:11px 12px;border:1px solid #dae3d9;background:#fff;color:#526859;font-size:11px;font-weight:600;cursor:pointer}
+.hn-converter-destinations button.selected{background:#eaf1e8;border-color:#356c50;color:#244e39}
+.hn-converter-destinations button:first-child{grid-column:1/-1}
+.hn-converter-destinations button:disabled{opacity:.6;cursor:not-allowed}
+.hn-converter-destination-note{font-size:11px;color:#728475;line-height:1.6;padding:10px 0}
+.hn-converter-decision{padding:15px;border-radius:10px;border:1px solid #dbe5d9;margin:12px 0;background:#f5f8f2}
+.hn-converter-decision strong{display:block;font-size:14px;margin-bottom:6px}
+.hn-converter-decision p{font-size:12px;color:#5f7064;line-height:1.65;margin:6px 0}
+.hn-converter-decision small{font-size:11px;color:#6f653f}
+.hn-converter-blocked{border-color:#eadbc5;background:#faf6ec}
+.hn-converter-keep{border-color:#d6e2d1;background:#eef5eb}
+.hn-converter-advanced{margin:18px 0;border:1px solid #dce5d9;border-radius:10px;overflow:hidden;background:#fafbf9}
+.hn-converter-advanced summary{display:list-item;list-style-position:inside;cursor:pointer;font-size:12px;font-weight:700;padding:16px;color:#284634;touch-action:manipulation}
+.hn-converter-advanced[open] summary{border-bottom:1px solid #e0e5dc}
+.hn-converter-advanced .hn-converter-tools{padding:6px 15px 18px;margin:0}
+.hn-converter-advanced .hn-converter-tools h2{font-size:22px}
+.hn-converter-consent{display:flex;align-items:flex-start;gap:12px;margin:22px 0;padding:12px;background:#f6f8f3;border-radius:8px;color:#426348;line-height:1.65;font-size:11px;cursor:pointer}
+.hn-converter-consent input{flex:none;width:19px;height:19px;accent-color:#2a5b3b;margin-top:2px}
+@media(max-width:600px){.hn-converter-destinations button{font-size:10px;padding:10px}}

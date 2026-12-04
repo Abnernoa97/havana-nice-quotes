@@ -1,5 +1,7 @@
 import type {LocalEngine,VideoInspection} from './local-video-analysis';
 import {highQualityBitrate} from './local-video-analysis';
+import {decideVideoConversion} from './quality-policy';
+import type {Destination} from './quality-policy';
 
 /**
  * Foreground, device-local browser transcoding with progressive disk writes.
@@ -14,7 +16,8 @@ type SavePickerWindow=Window & {showSaveFilePicker?: (opts:{
 })=>Promise<LocalHandle>};
 export type ConversionOptions={
   engine:LocalEngine;
-  fps:30|60;
+  fps:number;
+  destination:Destination;
   inspection:VideoInspection;
   onProgress:(percent:number)=>void;
   signal?:AbortSignal;
@@ -57,7 +60,9 @@ export function hasProgressiveLocalSave():boolean{
   return typeof (window as SavePickerWindow).showSaveFilePicker==='function';
 }
 export async function convertLocalVideo(source:File,options:ConversionOptions):Promise<ConversionResult>{
-  const {engine,inspection,fps,onProgress,signal}=options;
+  const {engine,inspection,fps,destination,onProgress,signal}=options;
+  const decision=decideVideoConversion(inspection,destination,engine,fps);
+  if(decision.status!=='manual')throw new Error(decision.detail);
   if(cancelled(signal))throw new Error('Conversión cancelada.');
   if(typeof MediaRecorder==='undefined'||!MediaRecorder.isTypeSupported(engine.mime)||
      typeof HTMLCanvasElement.prototype.captureStream!=='function'||
@@ -65,7 +70,7 @@ export async function convertLocalVideo(source:File,options:ConversionOptions):P
     throw new Error('Este navegador no soporta el motor elegido con audio. Prueba otra opción.');
   if(!source.size||!Number.isFinite(inspection.duration)||inspection.duration<=0)
     throw new Error('El archivo no tiene los datos necesarios para convertirlo.');
-  if(inspection.width>8192||inspection.height>8192)
+  if(inspection.width>4096||inspection.height>4096)
     throw new Error('El motor web no es seguro para esta resolución; se necesita codificación nativa.');
   if(!hasProgressiveLocalSave()&&source.size>=ONE_GIB)
     throw new Error('Este dispositivo no ofrece guardado progresivo de video grande. Para archivos de 1 GB o más se necesita un motor nativo.');
@@ -111,7 +116,7 @@ export async function convertLocalVideo(source:File,options:ConversionOptions):P
   try{
     if(handle)writer=await handle.createWritable();
     await metadataReady(video,signal);
-    const {width,height}=inspection;
+    const {targetWidth:width,targetHeight:height}=decision;
     const canvas=document.createElement('canvas');
     canvas.width=width;canvas.height=height;
     const ctx=canvas.getContext('2d',{alpha:false});
@@ -126,7 +131,7 @@ export async function convertLocalVideo(source:File,options:ConversionOptions):P
     for(const track of audioDestination.stream.getAudioTracks())stream.addTrack(track);
     const sourceBitrate=inspection.sourceBitrate;
     const highQuality=highQualityBitrate(width,height,fps);
-    // Quality-first: don't force a smaller output when the source is already efficient.
+    // Conservative target. Fixed bitrates are not proof of perceptual equivalence.
     const targetBitrate=Math.min(highQuality,Math.max(3_000_000,sourceBitrate*0.88));
     recorder=new MediaRecorder(stream,{
       mimeType:engine.mime,
