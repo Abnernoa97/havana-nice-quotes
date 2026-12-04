@@ -3,8 +3,8 @@
  * MP4 atom parsing reads bounded metadata, including video codec and track FPS.
  * No file is sent to the network, R2 or D1.
  */
-import {probeMp4} from './mp4-probe';
-import type {Mp4Probe} from './mp4-probe';
+import {probeMp4} from './mp4-probe.ts';
+import type {Mp4Probe} from './mp4-probe.ts';
 export type EngineId='mp4-h264'|'webm-vp9'|'webm-vp8';
 export type LocalEngine={
   id:EngineId;

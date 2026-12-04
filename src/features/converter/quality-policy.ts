@@ -1,5 +1,5 @@
-import type {VideoInspection,LocalEngine} from './local-video-analysis';
-import {highQualityBitrate} from './local-video-analysis';
+import type {VideoInspection,LocalEngine} from './local-video-analysis.ts';
+import {highQualityBitrate} from './local-video-analysis.ts';
 
 export type Destination='archive'|'instagram'|'facebook'|'tiktok'|'youtube';
 export type VideoDecision={
